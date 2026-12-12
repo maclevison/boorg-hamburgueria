@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morde · Smash burger na chapa · Lisboa</title>
-<meta name="description" content="Morde é uma hamburgueria de smash burger em Lisboa. Blend da casa prensado na chapa, pão de batata e molho secreto.">
+<title>Boorg · Smash burger na chapa · Lisboa</title>
+<meta name="description" content="Boorg é uma hamburgueria de smash burger em Lisboa. Blend da casa prensado na chapa, pão de batata e molho secreto.">
 <meta name="theme-color" content="#f6e6cf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +57,8 @@ html:not(.js) .loader{display:none}
 /* header */
 header.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);transition:transform .6s var(--ease)}
 header.top.hide{transform:translateY(-120%)}
-.logo{font:400 34px/1 var(--stk);color:var(--red);text-shadow:3.5px 0.0px 0 var(--paper),-3.5px 0.0px 0 var(--paper),0.0px 3.5px 0 var(--paper),0.0px -3.5px 0 var(--paper),2.4px 2.4px 0 var(--paper),-2.4px 2.4px 0 var(--paper),2.4px -2.4px 0 var(--paper),-2.4px -2.4px 0 var(--paper),3.5px 1.8px 0 var(--paper),-3.5px 1.8px 0 var(--paper),3.5px -1.8px 0 var(--paper),-3.5px -1.8px 0 var(--paper),1.8px 3.5px 0 var(--paper),-1.8px 3.5px 0 var(--paper),1.8px -3.5px 0 var(--paper),-1.8px -3.5px 0 var(--paper);display:inline-block;transition:transform .4s var(--pop)}
+.logo{display:block;transition:transform .4s var(--pop)}
+.logo img{height:52px;width:auto;filter:drop-shadow(0 3px 0 #2b161022)}
 .logo:hover{transform:rotate(-5deg) scale(1.06)}
 .top nav ul{display:flex;gap:6px;list-style:none;background:var(--paper);padding:6px;border-radius:999px;box-shadow:0 3px 0 var(--line)}
 .top nav a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;transition:background .3s,color .3s}
@@ -78,8 +79,8 @@ header.top.hide{transform:translateY(-120%)}
 .hero-burger .ph{width:100%;height:100%;border-radius:34px;overflow:hidden;border:10px solid var(--paper);box-shadow:0 30px 60px -20px #2b161066;rotate:-4deg;animation:float 5s ease-in-out infinite}
 .burst{position:absolute;right:-9%;top:-8%;width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--mustard);color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);rotate:10deg;z-index:1;animation:wob 1.6s ease-in-out infinite alternate}
 .burst::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed #2b161066}
-.burst span{font:600 clamp(9px,.75vw,12px)/1 var(--sans);text-transform:uppercase;letter-spacing:.06em}
-.burst b{display:block;margin-top:2px;font:900 clamp(22px,2.1vw,34px)/.9 var(--disp)}
+.burst span{display:block;font:600 clamp(9px,.7vw,11px)/1 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.burst b{display:block;margin-top:4px;font:900 clamp(18px,1.7vw,28px)/1 var(--disp);white-space:nowrap;font-variant-numeric:lining-nums proportional-nums}
 .hero-burger img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 @keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -180,7 +181,8 @@ footer{background:var(--ink);color:var(--cream);padding:70px var(--pad) 24px;ove
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .f-grid h4{font:400 14px var(--stk);text-transform:uppercase;color:var(--mustard);margin-bottom:14px}
 .f-grid a:hover{color:var(--mustard)}
-.f-word{font:400 23vw/.8 var(--stk);text-align:center;color:var(--red);margin:50px 0 10px;white-space:nowrap}
+.f-word{margin:40px auto 10px;max-width:min(1100px,90%)}
+.f-word img{width:100%;height:auto}
 .f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#f6e6cfb3;border-top:1px solid #f6e6cf26;padding-top:18px}
 
 /* bag sheet */
@@ -264,7 +266,7 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
 <div class="loader" aria-hidden="true"><div><b>A aquecer a chapa</b><span>Só um segundo…</span></div></div>
 
 <header class="top">
-  <a class="logo" href="#" aria-label="Morde, início">Morde</a>
+  <a class="logo" href="#" aria-label="Boorg, início"><img src="assets/img/boorg-logo-cut.png" alt="Boorg" width="1000" height="413"></a>
   <nav aria-label="Principal"><ul><li><a href="#cardapio">Ementa</a></li><li><a href="#lojas">Lojas</a></li><li><a href="#mordida">A casa</a></li></ul></nav>
   <div class="top-r">
     <button class="bag-btn" type="button" data-bag aria-label="Abrir pedido"><span class="lbl">Pedido</span><span class="n num" id="bag-n">0</span></button>
@@ -276,7 +278,7 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
 <section class="hero" aria-labelledby="h1">
   <h1 class="big" id="h1"><span class="l">Smash</span><span class="l">na chapa</span></h1>
   <div class="hero-burger">
-    <div class="burst" aria-hidden="true"><div><span>desde</span><b class="num">8,50 €</b></div></div>
+    <div class="burst" aria-hidden="true"><div style="position:relative"><span>desde</span><b>8,50 €</b></div></div>
     <div class="ph"><img src="assets/img/hero.jpg" alt="Smash burger duplo com queijo derretido e pão brioche" fetchpriority="high"></div>
   </div>
   <span class="stk y s1" data-drift="-1">Crosta<br>caramelizada</span>
@@ -369,12 +371,12 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
 
 <footer>
   <div class="f-grid">
-    <div><h4>Morde</h4><p style="max-width:34ch;color:#f6e6cfcc">Smash burger feito na chapa, em Lisboa. Simples, quente e sem rodeios.</p></div>
+    <div><h4>Boorg</h4><p style="max-width:34ch;color:#f6e6cfcc">Smash burger feito na chapa, em Lisboa. Simples, quente e sem rodeios.</p></div>
     <div><h4>Explorar</h4><ul><li><a href="#cardapio">Ementa</a></li><li><a href="#lojas">Lojas</a></li><li><a href="#mordida">A casa</a></li></ul></div>
-    <div><h4>Contato</h4><ul><li><a href="mailto:oi@morde.example">oi@morde.example</a></li><li><a href="#">Instagram</a></li><li><a href="#">Trabalhe connosco</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li><a href="mailto:oi@boorg.example">oi@boorg.example</a></li><li><a href="#">Instagram</a></li><li><a href="#">Trabalhe connosco</a></li></ul></div>
   </div>
-  <div class="f-word" aria-hidden="true">Morde</div>
-  <div class="f-bot"><span>© 2026 Morde. Hamburgueria fictícia, projecto de demonstração.</span><span>Fotografias: Pexels (CREDITS.md)</span></div>
+  <div class="f-word" aria-hidden="true"><img src="assets/img/boorg-logo-cut.png" alt="" width="1000" height="413" loading="lazy"></div>
+  <div class="f-bot"><span>© 2026 Boorg. Hamburgueria fictícia, projecto de demonstração.</span><span>Fotografias: Pexels (CREDITS.md)</span></div>
 </footer>
 
 <div class="sh-bg" data-close></div>
