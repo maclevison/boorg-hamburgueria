@@ -176,13 +176,14 @@ header.top.hide{transform:translateY(-120%)}
 .cta .lede{margin:26px 0 34px}
 
 /* footer */
-footer{background:var(--ink);color:var(--cream);padding:70px var(--pad) 24px;overflow:hidden}
-.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer{background:var(--ink);color:var(--cream);padding:30px var(--pad) 24px}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:70px;align-items:start}
+.f-brand img{width:min(300px,70%);height:auto;rotate:-3deg;margin:0 0 22px -6px;transition:rotate .5s var(--pop)}
+.f-brand img:hover{rotate:2deg}
+.f-brand p{max-width:32ch;color:#f6e6cfcc;margin-bottom:26px}
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .f-grid h4{font:400 14px var(--stk);text-transform:uppercase;color:var(--mustard);margin-bottom:14px}
 .f-grid a:hover{color:var(--mustard)}
-.f-word{margin:40px auto 10px;max-width:min(1100px,90%)}
-.f-word img{width:100%;height:auto}
 .f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#f6e6cfb3;border-top:1px solid #f6e6cf26;padding-top:18px}
 
 /* bag sheet */
@@ -230,6 +231,7 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
   .top nav{display:none}
   .cards{grid-template-columns:1fr 1fr}
   .locs{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr 1fr}.f-brand{grid-column:1/-1}
   .sides,.cta{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -241,7 +243,8 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
   .hero-foot p:last-child{display:none}
   .bag-btn .lbl{display:none}
   .top-r>.btn{display:none}
-  .cards,.locs,.f-grid{grid-template-columns:1fr}
+  .cards,.locs{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}
   .hug .tag{position:static;rotate:0;display:inline-block;margin:10px 4px 0}
   .hug-ph{display:flex;flex-direction:column;align-items:center}
   .fl{width:26vw}.fl.a{top:3%}.fl.b{top:5%}
@@ -369,13 +372,18 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
 </section>
 </main>
 
+<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-60px"><path d="M0,70 C240,10 420,110 720,60 C1000,14 1200,100 1440,40 L1440,120 L0,120 Z" fill="#2b1610"/></svg>
 <footer>
   <div class="f-grid">
-    <div><h4>Boorg</h4><p style="max-width:34ch;color:#f6e6cfcc">Smash burger feito na chapa, em Lisboa. Simples, quente e sem rodeios.</p></div>
+    <div class="f-brand">
+      <img src="assets/img/boorg-logo-cut.png" alt="Boorg" width="1000" height="413" loading="lazy">
+      <p>Smash burger feito na chapa, em Lisboa. Simples, quente e sem rodeios.</p>
+      <a class="btn y" href="#cardapio">Encomendar</a>
+    </div>
     <div><h4>Explorar</h4><ul><li><a href="#cardapio">Ementa</a></li><li><a href="#lojas">Lojas</a></li><li><a href="#mordida">A casa</a></li></ul></div>
-    <div><h4>Contato</h4><ul><li><a href="mailto:oi@boorg.example">oi@boorg.example</a></li><li><a href="#">Instagram</a></li><li><a href="#">Trabalhe connosco</a></li></ul></div>
+    <div><h4>Lojas</h4><ul><li><a href="#lojas">Cais do Sodré</a></li><li><a href="#lojas">Arroios</a></li><li><a href="#lojas">Campo de Ourique</a></li><li><a href="#lojas">Baixa</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="mailto:oi@boorg.example">oi@boorg.example</a></li><li><a href="#">Instagram</a></li><li><a href="#">Trabalhe connosco</a></li></ul></div>
   </div>
-  <div class="f-word" aria-hidden="true"><img src="assets/img/boorg-logo-cut.png" alt="" width="1000" height="413" loading="lazy"></div>
   <div class="f-bot"><span>© 2026 Boorg. Hamburgueria fictícia, projecto de demonstração.</span><span>Fotografias: Pexels (CREDITS.md)</span></div>
 </footer>
 
