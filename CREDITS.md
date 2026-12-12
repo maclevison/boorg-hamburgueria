@@ -1,0 +1,13 @@
+# Créditos (Pexels)
+- hero 27988486.jpg: https://www.pexels.com/photo//
+- classico 19247562.jpg: https://www.pexels.com/photo//
+- duplo 29250659.jpg: https://www.pexels.com/photo//
+- derretido 19259147.jpg: https://www.pexels.com/photo//
+- bacon 10679780.jpg: https://www.pexels.com/photo//
+- ovo 15953046.jpg: https://www.pexels.com/photo//
+- torre 11519279.jpg: https://www.pexels.com/photo//
+- pilha 38845315.jpg: https://www.pexels.com/photo//
+- fritas 1583884.jpg: https://www.pexels.com/photo//
+- fritas-saco 4109273.jpg: https://www.pexels.com/photo//
+- molhos 18530640.jpg: https://www.pexels.com/photo//
+- rusticas 30132425.jpg: https://www.pexels.com/photo//
