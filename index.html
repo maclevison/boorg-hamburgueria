@@ -76,9 +76,10 @@ header.top.hide{transform:translateY(-120%)}
 .hero h1 .l{display:block}
 .hero-burger{position:absolute;left:50%;top:66%;width:clamp(240px,25vw,400px);aspect-ratio:1;translate:-50% -50%;z-index:2}
 .hero-burger .ph{width:100%;height:100%;border-radius:34px;overflow:hidden;border:10px solid var(--paper);box-shadow:0 30px 60px -20px #2b161066;rotate:-4deg;animation:float 5s ease-in-out infinite}
-.burst{position:absolute;right:-12%;top:-10%;width:34%;aspect-ratio:1;display:grid;place-content:center;text-align:center;color:var(--ink);rotate:12deg;z-index:1;isolation:isolate;animation:wob 1.6s ease-in-out infinite alternate}
-.burst span{font:600 clamp(10px,.9vw,13px)/1 var(--sans);text-transform:uppercase;letter-spacing:.04em}
-.burst b{font:900 clamp(30px,3.2vw,48px)/.9 var(--disp)}
+.burst{position:absolute;right:-9%;top:-8%;width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--mustard);color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);rotate:10deg;z-index:1;animation:wob 1.6s ease-in-out infinite alternate}
+.burst::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed #2b161066}
+.burst span{font:600 clamp(9px,.75vw,12px)/1 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.burst b{display:block;margin-top:2px;font:900 clamp(22px,2.1vw,34px)/.9 var(--disp)}
 .hero-burger img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 @keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -275,7 +276,7 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
 <section class="hero" aria-labelledby="h1">
   <h1 class="big" id="h1"><span class="l">Smash</span><span class="l">na chapa</span></h1>
   <div class="hero-burger">
-    <div class="burst" aria-hidden="true"><svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1"><polygon points="50.0,0.0 60.4,11.4 75.0,6.7 78.3,21.7 93.3,25.0 88.6,39.6 100.0,50.0 88.6,60.4 93.3,75.0 78.3,78.3 75.0,93.3 60.4,88.6 50.0,100.0 39.6,88.6 25.0,93.3 21.7,78.3 6.7,75.0 11.4,60.4 0.0,50.0 11.4,39.6 6.7,25.0 21.7,21.7 25.0,6.7 39.6,11.4" fill="#ffc93c"/></svg><div style="rotate:-12deg"><span>desde</span><br><b class="num">8,50€</b></div></div>
+    <div class="burst" aria-hidden="true"><div><span>desde</span><b class="num">8,50 €</b></div></div>
     <div class="ph"><img src="assets/img/hero.jpg" alt="Smash burger duplo com queijo derretido e pão brioche" fetchpriority="high"></div>
   </div>
   <span class="stk y s1" data-drift="-1">Crosta<br>caramelizada</span>
