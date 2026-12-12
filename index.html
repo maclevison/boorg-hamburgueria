@@ -199,6 +199,7 @@ footer{background:var(--ink);color:var(--cream);padding:30px var(--pad) 24px}
 .items li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 0;border-bottom:1px dashed var(--line);animation:pop .5s var(--pop)}
 @keyframes pop{from{opacity:0;transform:translateX(20px)}}
 .items b{font:900 24px/1 var(--disp);text-transform:uppercase}
+.items .opts{display:block;font:500 13px/1.35 var(--sans);text-transform:none;color:var(--ink-soft);margin:4px 0 6px}
 .qty{display:flex;align-items:center;gap:4px;grid-column:1}
 .qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:none;font-weight:600}
 .qty button:hover{background:var(--mustard)}
@@ -218,6 +219,38 @@ footer{background:var(--ink);color:var(--cream);padding:30px var(--pad) 24px}
 .bag-body{display:flex;flex-direction:column;flex:1;min-height:0}
 .done .stk{font-size:40px}
 .done p{color:var(--ink-soft);max-width:30ch;margin:0 auto}
+
+/* product drawer */
+.pd-bg{position:fixed;inset:0;z-index:82;background:#2b161099;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s}
+.pd{position:fixed;top:10px;right:10px;bottom:10px;z-index:83;width:min(520px,calc(100% - 20px));background:var(--paper);border-radius:28px;overflow-y:auto;overscroll-behavior:contain;transform:translateX(110%);transition:transform .7s var(--ease);visibility:hidden}
+.pd-open .pd-bg{opacity:1;pointer-events:auto}
+.pd-open .pd{transform:none;visibility:visible}
+.pd-ph{position:relative;aspect-ratio:5/4;margin:10px;border-radius:20px;overflow:hidden}
+.pd-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ease)}
+.pd-open .pd-ph img{transform:none}
+.pd-ph .x{position:absolute;top:12px;right:12px;background:var(--paper);border-color:var(--paper)}
+.pd-ph .stk{position:absolute;left:14px;bottom:14px;rotate:-5deg}
+.pd-b{padding:14px 26px 0}
+.pd-b h2{font:900 clamp(48px,5vw,64px)/.88 var(--disp);text-transform:uppercase}
+.pd-desc{color:var(--ink-soft);margin:12px 0 16px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.facts span{background:var(--cream);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.pd fieldset{border:0;border-top:1px dashed var(--line);padding:18px 0 8px}
+.pd legend{font:400 13px var(--stk);text-transform:uppercase;padding-top:18px;margin-bottom:10px;float:left;width:100%}
+.pd legend small{font:600 12px var(--sans);text-transform:none;color:var(--ink-soft);margin-left:6px}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer;clear:both}
+.opt input{appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;transition:background .2s,transform .25s var(--pop);flex:none}
+.opt input:checked{background:var(--ink);transform:scale(1.08)}
+.opt input:checked::after{content:"✓";color:var(--paper);font-size:14px;font-weight:700}
+.opt .pr{margin-left:auto;font-weight:600;color:var(--ink-soft)}
+.pd textarea{width:100%;border:2px solid var(--line);border-radius:16px;background:none;padding:12px 14px;font:inherit;font-size:15px;resize:vertical;min-height:64px;outline:none;transition:border-color .3s}
+.pd textarea:focus{border-color:var(--ink)}
+.pd-foot{position:sticky;bottom:0;background:var(--paper);display:flex;gap:12px;align-items:center;padding:16px 26px 22px;margin-top:10px;box-shadow:0 -10px 20px -14px #2b161033}
+.pd-foot .qty button{width:40px;height:40px}
+.pd-foot .btn{flex:1;justify-content:space-between;padding:0 20px;white-space:nowrap;gap:12px}
+.card{cursor:pointer}
+.pd-link{all:unset;cursor:pointer}
+.pd-link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;translate:-50% 0;background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:999px;font-weight:600;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .5s var(--pop),visibility 0s .5s}
@@ -399,6 +432,22 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
   </div>
   <div class="done" role="status" aria-live="polite"><span class="stk">Pedido na chapa!</span><p id="done-msg"></p><button class="btn y" type="button" data-close style="justify-self:center">Fechar</button></div>
 </aside>
+<div class="pd-bg" data-pd-close></div>
+<aside class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pd-h" aria-hidden="true">
+  <div class="pd-ph"><img id="pd-img" src="" alt=""><span class="stk y" id="pd-tag" hidden></span><button class="x" type="button" data-pd-close aria-label="Fechar detalhe">✕</button></div>
+  <div class="pd-b">
+    <h2 id="pd-h"></h2>
+    <p class="pd-desc" id="pd-desc"></p>
+    <div class="facts" id="pd-facts"></div>
+    <fieldset><legend>Extras <small>opcional</small></legend><div id="pd-extras"></div></fieldset>
+    <fieldset><legend>Tirar <small>sem custo</small></legend><div id="pd-remove"></div></fieldset>
+    <fieldset><legend>Observações</legend><label for="pd-note" class="skip">Observações</label><textarea id="pd-note" placeholder="Ex.: bem passado, molho à parte"></textarea></fieldset>
+  </div>
+  <div class="pd-foot">
+    <div class="qty"><button type="button" id="pd-minus" aria-label="Menos um">−</button><span class="num" id="pd-q">1</span><button type="button" id="pd-plus" aria-label="Mais um">+</button></div>
+    <button class="btn" type="button" id="pd-add"><span>Adicionar</span><span class="num" id="pd-tot"></span></button>
+  </div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -427,17 +476,21 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
   const render = () => {
     const count = [...bag.values()].reduce((s, i) => s + i.q, 0), sub = [...bag.values()].reduce((s, i) => s + i.q * i.p, 0), fee = mode === 'entrega' && count ? 2.5 : 0;
     n.textContent = count;
-    list.innerHTML = [...bag].map(([k, i]) => `<li><b>${k}</b><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Menos ${k}">−</button><span class="num">${i.q}</span><button type="button" data-q="${k}" data-d="1" aria-label="Mais ${k}">+</button></div><span class="price num">${brl(i.q * i.p)}</span></li>`).join('');
+    list.innerHTML = [...bag].map(([k, i]) => `<li><b>${k.split(' (')[0]}${k.includes(' (') ? `<small class="opts">${k.slice(k.indexOf(' (') + 2, -1)}</small>` : ''}</b><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Menos ${k}">−</button><span class="num">${i.q}</span><button type="button" data-q="${k}" data-d="1" aria-label="Mais ${k}">+</button></div><span class="price num">${brl(i.q * i.p)}</span></li>`).join('');
     document.getElementById('empty').style.display = count ? 'none' : '';
     document.getElementById('tot').textContent = brl(sub + fee);
     document.getElementById('tot-l').textContent = mode === 'entrega' ? 'Total com entrega (2,50 €)' : 'Total para levantar';
     go.disabled = !count;
   };
-  document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.add, i = bag.get(k) || { q: 0, p: +b.dataset.p }; i.q++; bag.set(k, i); render();
+  window.addToBag = (k, p, q = 1) => {
+    const i = bag.get(k) || { q: 0, p }; i.q += q; bag.set(k, i); render();
     document.querySelector('header.top').classList.remove('hide'); btnBag.classList.remove('bump'); void btnBag.offsetWidth; btnBag.classList.add('bump');
+    toast.textContent = `Adicionado: ${k.split(' (')[0]}`; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800);
+  };
+  window.eur = brl;
+  document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); addToBag(b.dataset.add, +b.dataset.p);
     b.classList.add('ok'); b.textContent = '✓'; setTimeout(() => { b.classList.remove('ok'); b.textContent = '+'; }, 1100);
-    toast.textContent = `Adicionado: ${k}`; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800);
   }));
   list.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const i = bag.get(b.dataset.q); i.q += +b.dataset.d; if (i.q < 1) bag.delete(b.dataset.q); render(); });
   document.querySelectorAll('.mode button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
@@ -454,6 +507,54 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
   // ponytail: no backend; wire to the ordering system before launch
   go.onclick = () => { document.getElementById('done-msg').textContent = mode === 'entrega' ? `Total ${document.getElementById('tot').textContent}. Chega em cerca de 30 minutos.` : `Total ${document.getElementById('tot').textContent}. Fica pronto em 15 minutos na loja.`; sheet.classList.add('sent'); };
   render();
+})();
+
+/* product detail drawer */
+(() => {
+  const D = {
+    'Clássico': { d: 'O que começou tudo. Um disco de 90 g espalmado na chapa, cheddar a derreter por cima, pickles, cebola picada e molho da casa no pão de batata.', k: 620, t: ['Carne de novilho', 'Cheddar', 'Pickles', 'Cebola', 'Molho da casa'], a: 'Glúten, leite, ovo, mostarda' },
+    'Duplo cheddar': { d: 'Dois discos, duas fatias de cheddar e cebola caramelizada na própria chapa. O mais pedido da casa, por boas razões.', k: 890, t: ['2× carne', '2× cheddar', 'Cebola na chapa', 'Molho da casa'], a: 'Glúten, leite, ovo, mostarda' },
+    'Derretido': { d: 'Um disco afogado em molho de queijo cremoso feito cá, com bacon crocante desfeito por cima. Para comer com guardanapos.', k: 940, t: ['Carne de novilho', 'Molho de queijo', 'Bacon', 'Cebolinho'], a: 'Glúten, leite' },
+    'Bacon & cebola': { d: 'Bacon fumado estaladiço, cebola caramelizada devagar e queijo flamengo. Doce, salgado e fumado na mesma dentada.', k: 860, t: ['Carne de novilho', 'Bacon fumado', 'Cebola caramelizada', 'Queijo flamengo'], a: 'Glúten, leite, ovo' },
+    'Ovo da casa': { d: 'Ovo estrelado de gema mole, rúcula fresca e maionese de alho assado. A gema faz de molho.', k: 780, t: ['Carne de novilho', 'Ovo estrelado', 'Rúcula', 'Maionese de alho', 'Cheddar'], a: 'Glúten, leite, ovo' },
+    'Torre': { d: 'Três discos, três queijos, cebola roxa e pickles. Não cabe na boca à primeira e é esse o objectivo.', k: 1320, t: ['3× carne', 'Cheddar, flamengo e ilha', 'Cebola roxa', 'Pickles', 'Molho da casa'], a: 'Glúten, leite, ovo, mostarda' },
+  };
+  const EXTRAS = [['Disco extra', 2.5], ['Cheddar extra', 1], ['Bacon', 1.5], ['Ovo estrelado', 1], ['Jalapeños', .8]];
+  const root = document.documentElement, pd = document.getElementById('pd'), $ = id => document.getElementById(id);
+  let cur, q = 1, last;
+  const total = () => { const ex = [...pd.querySelectorAll('#pd-extras input:checked')].reduce((s, i) => s + +i.value, 0); return (cur.p + ex) * q; };
+  const upd = () => { $('pd-q').textContent = q; $('pd-minus').disabled = q === 1; $('pd-tot').textContent = eur(total()); };
+  const open = card => {
+    const b = card.querySelector('[data-add]'), name = b.dataset.add, info = D[name]; if (!info) return;
+    cur = { name, p: +b.dataset.p }; q = 1; last = document.activeElement;
+    const img = card.querySelector('img'); $('pd-img').src = img.src; $('pd-img').alt = img.alt;
+    const tag = card.querySelector('.badge'); $('pd-tag').hidden = !tag; if (tag) $('pd-tag').textContent = tag.textContent;
+    $('pd-h').textContent = name; $('pd-desc').textContent = info.d;
+    $('pd-facts').innerHTML = `<span>${info.k} kcal</span><span>Pão de batata</span><span>Alergénios: ${info.a}</span>`;
+    $('pd-extras').innerHTML = EXTRAS.map(([n, v]) => `<label class="opt"><input type="checkbox" value="${v}" data-n="${n}">${n}<span class="pr num">+${eur(v)}</span></label>`).join('');
+    $('pd-remove').innerHTML = info.t.filter(n => !/×|carne/i.test(n)).map(n => `<label class="opt"><input type="checkbox" data-n="${n}">Sem ${n.toLowerCase()}</label>`).join('');
+    $('pd-note').value = ''; upd(); pd.scrollTop = 0;
+    root.classList.add('pd-open'); pd.setAttribute('aria-hidden', 'false'); window.__lenis?.stop(); setTimeout(() => pd.querySelector('.x').focus(), 60);
+  };
+  const close = () => { root.classList.remove('pd-open'); pd.setAttribute('aria-hidden', 'true'); if (!root.classList.contains('bag-open')) window.__lenis?.start(); last?.focus(); };
+  document.querySelectorAll('.card').forEach(c => {
+    const h = c.querySelector('h3'); h.innerHTML = `<button type="button" class="pd-link">${h.innerHTML}</button>`;
+    c.addEventListener('click', () => open(c));
+  });
+  pd.addEventListener('change', upd);
+  $('pd-minus').onclick = () => { q = Math.max(1, q - 1); upd(); }; $('pd-plus').onclick = () => { q++; upd(); };
+  $('pd-add').onclick = () => {
+    const ex = [...pd.querySelectorAll('#pd-extras input:checked')].map(i => '+ ' + i.dataset.n.toLowerCase()), rm = [...pd.querySelectorAll('#pd-remove input:checked')].map(i => 'sem ' + i.dataset.n.toLowerCase());
+    const note = $('pd-note').value.trim(), opts = [...ex, ...rm, ...(note ? [`"${note}"`] : [])];
+    addToBag(opts.length ? `${cur.name} (${opts.join(', ')})` : cur.name, total() / q, q); close();
+  };
+  document.querySelectorAll('[data-pd-close]').forEach(b => b.addEventListener('click', close));
+  addEventListener('keydown', e => {
+    if (!root.classList.contains('pd-open')) return;
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); }
+    if (e.key === 'Tab') { const els = [...pd.querySelectorAll('button:not(:disabled),input,textarea')].filter(x => x.offsetParent), [a, z] = [els[0], els.at(-1)];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  }, true);
 })();
 
 /* motion */
