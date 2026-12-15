@@ -28,11 +28,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 img{display:block;max-width:100%}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:999;background:var(--ink);color:var(--paper);padding:10px 16px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.num{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums!important}
 
 /* type */
 .big{font:900 clamp(64px,13vw,230px)/.82 var(--disp);text-transform:uppercase;letter-spacing:-.01em;color:var(--red);-webkit-text-stroke:clamp(6px,.8vw,12px) var(--paper);paint-order:stroke fill}
-.h2{font:900 clamp(56px,9vw,150px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+.h2{font:900 clamp(56px,9vw,150px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
 .h2.stroke{color:var(--red);-webkit-text-stroke:clamp(5px,.6vw,10px) var(--paper);paint-order:stroke fill}
 .stk{display:inline-block;font:400 clamp(16px,1.6vw,24px)/1 var(--stk);text-transform:uppercase;color:var(--red);text-shadow:3.5px 0.0px 0 var(--paper),-3.5px 0.0px 0 var(--paper),0.0px 3.5px 0 var(--paper),0.0px -3.5px 0 var(--paper),2.4px 2.4px 0 var(--paper),-2.4px 2.4px 0 var(--paper),2.4px -2.4px 0 var(--paper),-2.4px -2.4px 0 var(--paper),3.5px 1.8px 0 var(--paper),-3.5px 1.8px 0 var(--paper),3.5px -1.8px 0 var(--paper),-3.5px -1.8px 0 var(--paper),1.8px 3.5px 0 var(--paper),-1.8px 3.5px 0 var(--paper),1.8px -3.5px 0 var(--paper),-1.8px -3.5px 0 var(--paper),0 6px 0 #2b161022}
 .stk.y{color:var(--mustard);text-shadow:3.0px 0.0px 0 var(--ink),-3.0px 0.0px 0 var(--ink),0.0px 3.0px 0 var(--ink),0.0px -3.0px 0 var(--ink),2.1px 2.1px 0 var(--ink),-2.1px 2.1px 0 var(--ink),2.1px -2.1px 0 var(--ink),-2.1px -2.1px 0 var(--ink),3.0px 1.5px 0 var(--ink),-3.0px 1.5px 0 var(--ink),3.0px -1.5px 0 var(--ink),-3.0px -1.5px 0 var(--ink),1.5px 3.0px 0 var(--ink),-1.5px 3.0px 0 var(--ink),1.5px -3.0px 0 var(--ink),-1.5px -3.0px 0 var(--ink),0 6px 0 #2b161022}
@@ -40,10 +40,10 @@ img{display:block;max-width:100%}
 
 /* buttons */
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--red);color:var(--paper);font:400 15px/1 var(--stk);text-transform:uppercase;letter-spacing:.02em;box-shadow:0 5px 0 var(--red-d);transition:transform .25s var(--pop),box-shadow .25s var(--pop),background .3s}
-.btn:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 8px 0 var(--red-d)}
+@media (hover:hover){.btn:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 8px 0 var(--red-d)}}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d);transition-duration:.08s}
 .btn.y{background:var(--mustard);color:var(--ink);box-shadow:0 5px 0 #d49b10}
-.btn.y:hover{box-shadow:0 8px 0 #d49b10}
+@media (hover:hover){.btn.y:hover{box-shadow:0 8px 0 #d49b10}}
 .btn.ghost{background:var(--paper);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
 
 /* loader */
@@ -59,13 +59,13 @@ header.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content
 header.top.hide{transform:translateY(-120%)}
 .logo{display:block;transition:transform .4s var(--pop)}
 .logo img{height:52px;width:auto;filter:drop-shadow(0 3px 0 #2b161022)}
-.logo:hover{transform:rotate(-5deg) scale(1.06)}
+@media (hover:hover){.logo:hover{transform:rotate(-5deg) scale(1.06)}}
 .top nav ul{display:flex;gap:6px;list-style:none;background:var(--paper);padding:6px;border-radius:999px;box-shadow:0 3px 0 var(--line)}
 .top nav a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;transition:background .3s,color .3s}
-.top nav a:hover{background:var(--ink);color:var(--paper)}
+@media (hover:hover){.top nav a:hover{background:var(--ink);color:var(--paper)}}
 .top-r{display:flex;gap:10px;align-items:center}
 .bag-btn{position:relative;height:54px;padding:0 20px 0 18px;border-radius:999px;background:var(--paper);border:0;display:flex;align-items:center;gap:8px;font-weight:600;box-shadow:0 5px 0 var(--ink);transition:transform .25s var(--pop)}
-.bag-btn:hover{transform:translateY(-2px)}
+@media (hover:hover){.bag-btn:hover{transform:translateY(-2px)}}
 .bag-btn .n{min-width:24px;height:24px;border-radius:999px;background:var(--mustard);display:grid;place-items:center;font:400 12px var(--stk);padding:0 6px}
 .bag-btn.bump{animation:bump .5s var(--pop)}
 @keyframes bump{40%{transform:scale(1.18) rotate(-6deg)}}
@@ -93,7 +93,7 @@ header.top.hide{transform:translateY(-120%)}
 /* marquee */
 .marq{background:var(--red);color:var(--paper);overflow:hidden;padding:16px 0;rotate:-2deg;margin:30px -20px;position:relative;z-index:4;box-shadow:0 6px 0 var(--red-d)}
 .marq-in{display:flex;width:max-content;animation:mq 26s linear infinite}
-.marq:hover .marq-in{animation-play-state:paused}
+@media (hover:hover){.marq:hover .marq-in{animation-play-state:paused}}
 .marq span{font:400 clamp(22px,2.6vw,38px)/1 var(--stk);text-transform:uppercase;padding-right:28px;white-space:nowrap}
 .marq i{font-style:normal;color:var(--mustard);padding-right:28px}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -119,11 +119,11 @@ header.top.hide{transform:translateY(-120%)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .cards[hidden],.sides[hidden]{display:none}
 .card{background:var(--paper);border-radius:28px;padding:12px 12px 20px;display:flex;flex-direction:column;transition:transform .45s var(--pop),box-shadow .45s var(--ease);box-shadow:0 6px 0 var(--line)}
-.card:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 14px 0 var(--line)}
-.card:nth-child(even):hover{transform:translateY(-6px) rotate(.8deg)}
+@media (hover:hover){.card:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 14px 0 var(--line)}}
+@media (hover:hover){.card:nth-child(even):hover{transform:translateY(-6px) rotate(.8deg)}}
 .card .ph{border-radius:20px;overflow:hidden;aspect-ratio:5/4;position:relative}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.card:hover .ph img{transform:scale(1.07)}
+@media (hover:hover){.card:hover .ph img{transform:scale(1.07)}}
 .card .badge{position:absolute;top:12px;left:12px;rotate:-6deg}
 .card-b{padding:18px 8px 0;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font:900 36px/.9 var(--disp);text-transform:uppercase}
@@ -132,7 +132,7 @@ header.top.hide{transform:translateY(-120%)}
 .price{font:900 34px/1 var(--disp)}
 .price small{font-size:.55em;margin-right:2px}
 .add{height:48px;min-width:48px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:600;transition:background .3s,transform .25s var(--pop)}
-.add:hover{background:var(--red);transform:scale(1.06)}
+@media (hover:hover){.add:hover{background:var(--red);transform:scale(1.06)}}
 .add.ok{background:#2f7d3a}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
 .sides ul{list-style:none;background:var(--paper);border-radius:28px;padding:10px 26px;box-shadow:0 6px 0 var(--line)}
@@ -159,7 +159,7 @@ header.top.hide{transform:translateY(-120%)}
 .where-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
 .locs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .loc{background:var(--paper);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 0 #d49b10;transition:transform .4s var(--pop)}
-.loc:hover{transform:translateY(-6px) rotate(-1deg)}
+@media (hover:hover){.loc:hover{transform:translateY(-6px) rotate(-1deg)}}
 .loc h3{font:900 40px/.9 var(--disp);text-transform:uppercase}
 .loc p{color:var(--ink-soft);font-size:15px}
 .st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#2b16100d;width:max-content}
@@ -167,7 +167,7 @@ header.top.hide{transform:translateY(-120%)}
 .st.on{background:#2f7d3a1a;color:#1f5a28}.st.on::before{background:#2f9c41;box-shadow:0 0 0 0 #2f9c41;animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px #2f9c4100}}
 .loc a.ul{margin-top:auto;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-.loc a.ul:hover{color:var(--red)}
+@media (hover:hover){.loc a.ul:hover{color:var(--red)}}
 
 /* cta */
 .cta{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
@@ -179,11 +179,11 @@ header.top.hide{transform:translateY(-120%)}
 footer{background:var(--ink);color:var(--cream);padding:30px var(--pad) 24px}
 .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:70px;align-items:start}
 .f-brand img{width:min(300px,70%);height:auto;rotate:-3deg;margin:0 0 22px -6px;transition:rotate .5s var(--pop)}
-.f-brand img:hover{rotate:2deg}
+@media (hover:hover){.f-brand img:hover{rotate:2deg}}
 .f-brand p{max-width:32ch;color:#f6e6cfcc;margin-bottom:26px}
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .f-grid h4{font:400 14px var(--stk);text-transform:uppercase;color:var(--mustard);margin-bottom:14px}
-.f-grid ul a:hover{color:var(--mustard)}
+@media (hover:hover){.f-grid ul a:hover{color:var(--mustard)}}
 .f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#f6e6cfb3;border-top:1px solid #f6e6cf26;padding-top:18px}
 
 /* bag sheet */
@@ -194,15 +194,15 @@ footer{background:var(--ink);color:var(--cream);padding:30px var(--pad) 24px}
 .sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .sh-top h2{font:900 52px/.9 var(--disp);text-transform:uppercase}
 .x{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:18px;transition:transform .4s var(--pop),background .3s}
-.x:hover{transform:rotate(90deg);background:var(--mustard)}
-.items{list-style:none;overflow-y:auto;flex:1}
+@media (hover:hover){.x:hover{transform:rotate(90deg);background:var(--mustard)}}
+.items{list-style:none;overflow-y:auto;overscroll-behavior:contain;flex:1}
 .items li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 0;border-bottom:1px dashed var(--line);animation:pop .5s var(--pop)}
 @keyframes pop{from{opacity:0;transform:translateX(20px)}}
 .items b{font:900 24px/1 var(--disp);text-transform:uppercase}
 .items .opts{display:block;font:500 13px/1.35 var(--sans);text-transform:none;color:var(--ink-soft);margin:4px 0 6px}
 .qty{display:flex;align-items:center;gap:4px;grid-column:1}
 .qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:none;font-weight:600}
-.qty button:hover{background:var(--mustard)}
+@media (hover:hover){.qty button:hover{background:var(--mustard)}}
 .qty span{min-width:28px;text-align:center;font-weight:600}
 .items .price{grid-row:1/3;grid-column:2;align-self:center;font-size:26px}
 .empty{flex:1;display:grid;place-content:center;text-align:center;gap:10px;color:var(--ink-soft)}
@@ -291,7 +291,7 @@ html.js .hero h1 .l{transform:translateY(110%) rotate(4deg);opacity:0}
   html.js .hero h1 .l{transform:none;opacity:1}
   .loader{display:none}
 }
-.mac-credit{display:inline-flex;align-items:center;gap:8px;opacity:.75;transition:opacity .3s}.mac-credit:hover{opacity:1}.mac-credit svg{height:18px;width:auto;display:block}
+.mac-credit{display:inline-flex;align-items:center;gap:8px;opacity:.75;transition:opacity .3s}@media (hover:hover){.mac-credit:hover{opacity:1}}.mac-credit svg{height:18px;width:auto;display:block}
 </style>
 <!-- ponytail: CDN pins; bundle via npm for production -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
@@ -581,7 +581,7 @@ addEventListener('DOMContentLoaded', () => {
   gsap.to('.hero h1', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   document.querySelectorAll('[data-float]').forEach(f => gsap.fromTo(f, { y: 120 * f.dataset.float, rotate: -12 * f.dataset.float }, { y: -120 * f.dataset.float, rotate: 12 * f.dataset.float, ease: 'none', scrollTrigger: { trigger: '.bite', start: 'top bottom', end: 'bottom top', scrub: true } }));
 
-  if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', e => {
     const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
     document.querySelectorAll('[data-drift]').forEach(s => gsap.to(s, { x: x * 40 * s.dataset.drift, y: y * 30 * s.dataset.drift, duration: .8, overwrite: 'auto' }));
   });
